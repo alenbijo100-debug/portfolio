@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary SEO Meta Tags (Edit with your own info) -->
+  <title>Alex Rivera — Frontend Developer &amp; UI Designer</title>
+  <meta name="description" content="Personal portfolio of Alex Rivera, a frontend developer and UI designer crafting fast, tactile, accessible web experiences." />
+  <meta name="author" content="Alex Rivera" />
+  <meta name="theme-color" content="#08090c" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alex Rivera — Frontend Developer &amp; UI Designer" />
+  <meta property="og:description" content="Selected work, interactive experiments, skills, and experience in modern frontend engineering and UI design." />
+  <meta property="og:site_name" content="Alex Rivera Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alex Rivera — Frontend Developer &amp; UI Designer" />
+  <meta name="twitter:description" content="Frontend developer &amp; UI designer crafting fast, tactile, accessible web experiences." />
+
+  <!-- Inline SVG Favicon (zero external file required) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2308090c'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f3f5f8' font-family='system-ui,sans-serif' font-weight='700' font-size='26'%3EAR%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Accessible Skip Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Preloader (< 1.2s) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__mark">
+        <span data-config="initials">AR</span>
+      </div>
+      <div class="preloader__track">
+        <div class="preloader__bar"></div>
+      </div>
+      <p class="preloader__label mono">LOADING EXPERIENCE</p>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Desktop Cursor -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-ring__label" id="cursor-label"></span>
+  </div>
+
+  <!-- Ambient Background Layers (fixed, non-interactive) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora aurora--one"></div>
+    <div class="aurora aurora--two"></div>
+    <div class="aurora aurora--three"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. Sticky Glass Navbar
+       ===================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+      <a href="#hero" class="brand" aria-label="Go to top of page">
+        <span class="brand__badge" aria-hidden="true" data-config="initials">AR</span>
+        <span class="brand__name" data-config="firstName">Alex<span class="accent-dot">.</span></span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-nav="projects">Work</a>
+        <a href="#experience" class="nav-link" data-nav="experience">Timeline</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark and light theme"
+          title="Toggle theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn--sm btn--outline nav-cta magnetic">
+          <span>Let's talk</span>
+        </a>
+
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburger"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer__top">
+      <span class="mono muted-label">NAVIGATION</span>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-drawer__links" aria-label="Mobile primary navigation">
+      <a href="#about" class="mobile-link"><span class="mono">01</span> About</a>
+      <a href="#skills" class="mobile-link"><span class="mono">02</span> Skills</a>
+      <a href="#projects" class="mobile-link"><span class="mono">03</span> Selected Work</a>
+      <a href="#experience" class="mobile-link"><span class="mono">04</span> Timeline</a>
+      <a href="#contact" class="mobile-link"><span class="mono">05</span> Contact</a>
+    </nav>
+
+    <div class="mobile-drawer__footer">
+      <button type="button" class="btn btn--primary btn--full" data-copy-email>
+        <span data-config="email">alex.rivera@example.com</span>
+      </button>
+      <div class="mobile-drawer__socials" id="mobile-socials"></div>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         2. Full-Height Hero Section
+         =================================================================== -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero__inner container">
+        <div class="hero__badge hero-anim" style="--hero-delay: 0.05s">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-config="status">Available for freelance &amp; full-time roles</span>
+        </div>
+
+        <h1 class="hero__title">
+          <span class="mask-line">
+            <span class="mask-line__inner hero-anim" style="--hero-delay: 0.14s">
+              Building digital
+            </span>
+          </span>
+          <span class="mask-line">
+            <span class="mask-line__inner hero-anim" style="--hero-delay: 0.24s">
+              products with <span class="text-gradient">precision</span>
+            </span>
+          </span>
+          <span class="mask-line">
+            <span class="mask-line__inner hero-anim" style="--hero-delay: 0.34s">
+              &amp; quiet craft.
+            </span>
+          </span>
+        </h1>
+
+        <div class="hero__rotator hero-anim" style="--hero-delay: 0.44s" aria-live="polite">
+          <span class="hero__rotator-prefix mono">~/</span>
+          <span class="hero__rotator-static">I am a </span>
+          <span class="hero__rotator-word mono" id="typewriter-word">Frontend Developer</span>
+          <span class="typewriter-cursor" aria-hidden="true"></span>
+        </div>
+
+        <p class="hero__subtitle hero-anim" style="--hero-delay: 0.52s" data-config="bio">
+          I design and engineer fast, responsive interfaces where sharp typography, purposeful motion, and clean architecture come together.
+        </p>
+
+        <div class="hero__actions hero-anim" style="--hero-delay: 0.62s">
+          <a href="#projects" class="btn btn--primary magnetic">
+            <span>View Selected Work</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn--ghost magnetic">
+            <span>Get in Touch</span>
+          </a>
+        </div>
+
+        <div class="hero__meta hero-anim" style="--hero-delay: 0.72s">
+          <div class="hero__meta-item">
+            <span class="mono muted-label">BASED IN</span>
+            <span data-config="location">San Francisco, CA</span>
+          </div>
+          <div class="hero__meta-divider" aria-hidden="true"></div>
+          <div class="hero__meta-item">
+            <span class="mono muted-label">FOCUS</span>
+            <span data-config="role">Frontend Engineering &amp; UI Systems</span>
+          </div>
+          <div class="hero__meta-divider" aria-hidden="true"></div>
+          <div class="hero__meta-item">
+            <span class="mono muted-label">EXPERIENCE</span>
+            <span data-config="heroExp">4+ Years Building for the Web</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="mono">SCROLL</span>
+        <span class="scroll-indicator__line" aria-hidden="true">
+          <span class="scroll-indicator__pulse"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- ===================================================================
+         3. About / Bento Grid
+         =================================================================== -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow mono">01 / ABOUT</span>
+          <h2 id="about-heading" class="section-title">
+            Turning complex ideas into <span class="text-gradient">effortless interfaces</span>
+          </h2>
+          <p class="section-desc">
+            A quick snapshot of how I think, build, and collaborate across design and engineering.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Main Story Card -->
+          <article class="bento-card bento-card--story spotlight-card reveal" style="--delay: 0s" data-tilt>
+            <div class="spotlight-card__glow" aria-hidden="true"></div>
+            <div class="bento-card__content">
+              <div class="bento-label mono">THE STORY</div>
+              <h3 class="bento-heading">Obsessed with the details most people only feel.</h3>
+              <p data-config="aboutP1">
+                I'm a developer and interface designer who loves sitting right at the intersection of engineering rigor and visual craft. Whether building a multi-brand design system or a playful interactive experiment, I care deeply about layout rhythm, accessibility, and 60fps performance.
+              </p>
+              <p data-config="aboutP2">
+                My workflow starts with clear structure and real user constraints—then layers in tactile feedback, responsive typography, and resilient code that stays enjoyable to maintain months after launch.
+              </p>
+              <div class="bento-tags">
+                <span class="chip">Semantic HTML</span>
+                <span class="chip">Design Systems</span>
+                <span class="chip">Motion Craft</span>
+                <span class="chip">Web Accessibility</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Location & Live Clock Card -->
+          <article class="bento-card bento-card--location spotlight-card reveal" style="--delay: 0.08s" data-tilt>
+            <div class="spotlight-card__glow" aria-hidden="true"></div>
+            <div class="bento-card__content bento-card__content--spread">
+              <div class="bento-label mono">LOCATION &amp; STATUS</div>
+              <div class="location-visual" aria-hidden="true">
+                <svg viewBox="0 0 220 120" class="location-map">
+                  <g class="map-grid" stroke="currentColor" stroke-opacity="0.14" stroke-width="1">
+                    <line x1="0" y1="24" x2="220" y2="24" />
+                    <line x1="0" y1="60" x2="220" y2="60" />
+                    <line x1="0" y1="96" x2="220" y2="96" />
+                    <line x1="44" y1="0" x2="44" y2="120" />
+                    <line x1="110" y1="0" x2="110" y2="120" />
+                    <line x1="176" y1="0" x2="176" y2="120" />
+                  </g>
+                  <path d="M18 92 C58 70, 74 36, 110 56 S162 84, 204 28" fill="none" stroke="url(#mapGrad)" stroke-width="2" stroke-dasharray="4 4" />
+                  <defs>
+                    <linearGradient id="mapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#22d3ee" />
+                      <stop offset="100%" stop-color="#818cf8" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="110" cy="56" r="22" class="map-pulse" />
+                  <circle cx="110" cy="56" r="10" class="map-ring" />
+                  <circle cx="110" cy="56" r="4.5" class="map-dot" />
+                </svg>
+              </div>
+              <div>
+                <p class="bento-strong" data-config="location">San Francisco, CA</p>
+                <p class="bento-muted mono">Local time · <span id="local-time">--:--</span></p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Animated Stats Grid Card -->
+          <article class="bento-card bento-card--stats spotlight-card reveal" style="--delay: 0.14s" data-tilt>
+            <div class="spotlight-card__glow" aria-hidden="true"></div>
+            <div class="bento-card__content">
+              <div class="bento-label mono">BY THE NUMBERS</div>
+              <div class="stats-grid" id="stats-grid">
+                <!-- Hydrated from SITE_CONFIG.stats in js/main.js -->
+              </div>
+            </div>
+          </article>
+
+          <!-- Quick Highlights Card -->
+          <article class="bento-card bento-card--highlights spotlight-card reveal" style="--delay: 0.2s" data-tilt>
+            <div class="spotlight-card__glow" aria-hidden="true"></div>
+            <div class="bento-card__content">
+              <div class="bento-label mono">HOW I WORK</div>
+              <ul class="highlights-list">
+                <li>
+                  <span class="highlight-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  </span>
+                  <div>
+                    <strong>Performance First</strong>
+                    <span>Sub-second loads, GPU-friendly motion, clean bundles.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="highlight-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+                  </span>
+                  <div>
+                    <strong>Accessible by Default</strong>
+                    <span>Keyboard navigation, semantic landmarks, crisp contrast.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="highlight-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+                  </span>
+                  <div>
+                    <strong>Systems Thinking</strong>
+                    <span>Reusable tokens and patterns that scale gracefully.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. Skills & Tools (Marquee + Interactive Categorized Grid)
+         =================================================================== -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow mono">02 / SKILLS &amp; TOOLKIT</span>
+          <h2 id="skills-heading" class="section-title">
+            Tools I reach for to <span class="text-gradient">ship great work</span>
+          </h2>
+          <p class="section-desc">
+            A balanced stack spanning modern frontend fundamentals, interface craft, and shipping workflows.
+          </p>
+        </div>
+      </div>
+
+      <!-- Infinite Marquee Strip -->
+      <div class="marquee-wrap" aria-label="Skills ticker (hover to pause)">
+        <div class="marquee-track" id="marquee-track">
+          <!-- Populated seamlessly by js/main.js -->
+        </div>
+      </div>
+
+      <!-- Categorized Interactive Grid -->
+      <div class="container">
+        <div class="skills-grid" id="skills-grid">
+          <!-- Populated from SITE_CONFIG.skills in js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. Selected Work / Projects (Filterable Grid + Modal)
+         =================================================================== -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header section-header--row reveal">
+          <div>
+            <span class="eyebrow mono">03 / SELECTED WORK</span>
+            <h2 id="projects-heading" class="section-title">
+              Featured <span class="text-gradient">projects</span>
+            </h2>
+            <p class="section-desc">
+              Click any project card to explore the problem, approach, architecture, and outcomes.
+            </p>
+          </div>
+          <span class="project-count mono" id="project-count" aria-live="polite">06 PROJECTS</span>
+        </div>
+
+        <!-- Filter Bar with Sliding Active Indicator -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category" id="filter-bar">
+          <div class="filter-indicator" id="filter-indicator" aria-hidden="true"></div>
+          <!-- Populated from SITE_CONFIG.projects categories in js/main.js -->
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated from SITE_CONFIG.projects in js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. Experience / Education Timeline
+         =================================================================== -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow mono">04 / EXPERIENCE &amp; EDUCATION</span>
+          <h2 id="experience-heading" class="section-title">
+            The path <span class="text-gradient">so far</span>
+          </h2>
+          <p class="section-desc">
+            Key milestones where I built products, mentored teammates, and sharpened my craft.
+          </p>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="timeline__line" aria-hidden="true">
+            <div class="timeline__progress" id="timeline-progress"></div>
+          </div>
+          <!-- Populated from SITE_CONFIG.timeline in js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. Contact Section
+         =================================================================== -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-copy">
+            <span class="eyebrow mono">05 / CONTACT</span>
+            <h2 id="contact-heading" class="section-title">
+              Have a project in mind? <span class="text-gradient">Let's build it.</span>
+            </h2>
+            <p class="section-desc">
+              I'm open to freelance engagements, creative collaborations, and product-focused engineering roles. Reach out via the form or copy my email directly.
+            </p>
+
+            <button type="button" class="email-card spotlight-card" data-copy-email aria-label="Copy email address to clipboard">
+              <span class="spotlight-card__glow" aria-hidden="true"></span>
+              <span class="email-card__meta mono">DIRECT EMAIL · CLICK TO COPY</span>
+              <span class="email-card__row">
+                <span class="email-card__address" data-config="email">alex.rivera@example.com</span>
+                <span class="email-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </span>
+              </span>
+            </button>
+
+            <div class="contact-socials" id="contact-socials" aria-label="Social links"></div>
+          </div>
+
+          <form class="contact-form glass-panel" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="contact-name">Your Name</label>
+                <input type="text" id="contact-name" name="name" placeholder="Jordan Lee" autocomplete="name" required />
+                <span class="field__error" id="error-name" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" name="email" placeholder="jordan@studio.com" autocomplete="email" required />
+                <span class="field__error" id="error-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-subject">Subject</label>
+              <input type="text" id="contact-subject" name="subject" placeholder="Website redesign, freelance collaboration..." required />
+              <span class="field__error" id="error-subject" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="5" placeholder="Tell me about your timeline, goals, and what you're building..." required></textarea>
+              <span class="field__error" id="error-message" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full magnetic" id="contact-submit">
+              <span>Send Message</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <p class="form-note mono">
+              Static demo form — wire up Formspree or EmailJS in <code>js/main.js</code> to receive real messages.
+            </p>
+
+            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       8. Minimal Footer
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <a href="#hero" class="brand brand--sm" aria-label="Back to top">
+          <span class="brand__badge" aria-hidden="true" data-config="initials">AR</span>
+          <span class="brand__name" data-config="name">Alex Rivera</span>
+        </a>
+        <p class="footer__copy">
+          © <span id="copyright-year">2026</span> <span data-config="name">Alex Rivera</span>. Crafted with semantic HTML, CSS &amp; Vanilla JS.
+        </p>
+      </div>
+
+      <div class="footer__right">
+        <div class="footer__socials" id="footer-socials" aria-label="Footer social links"></div>
+        <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Project Case Study Modal
+       ===================================================================== -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog glass-panel" role="document" tabindex="-1">
+      <button type="button" class="modal__close icon-btn" data-modal-close aria-label="Close project details">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div class="modal__media" id="modal-media"></div>
+
+      <div class="modal__body">
+        <div class="modal__head">
+          <div class="modal__meta mono">
+            <span id="modal-category">WEB APP</span>
+            <span aria-hidden="true">·</span>
+            <span id="modal-year">2026</span>
+          </div>
+          <h3 id="modal-title" class="modal__title">Project Title</h3>
+          <p id="modal-summary" class="modal__summary"></p>
+        </div>
+
+        <div class="modal__facts" id="modal-facts"></div>
+
+        <div class="modal__sections">
+          <div>
+            <h4 class="mono muted-label">THE CHALLENGE</h4>
+            <p id="modal-challenge"></p>
+          </div>
+          <div>
+            <h4 class="mono muted-label">THE APPROACH</h4>
+            <p id="modal-solution"></p>
+          </div>
+          <div>
+            <h4 class="mono muted-label">OUTCOME</h4>
+            <p id="modal-outcome"></p>
+          </div>
+        </div>
+
+        <div class="modal__tags" id="modal-tags"></div>
+
+        <div class="modal__actions">
+          <a href="#" class="btn btn--primary" id="modal-live" target="_blank" rel="noopener noreferrer">
+            <span>View Live Demo</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+          <a href="#" class="btn btn--outline" id="modal-github" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+            <span>Source Code</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy-to-Clipboard Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </span>
+    <span id="toast-message">Email copied to clipboard</span>
+  </div>
+</body>
+</html>
